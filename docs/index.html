@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weapon config</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; max-width: 42rem; margin: 4rem auto; padding: 0 1.25rem; color: #19212a; }
+    pre { padding: 1.25rem; background: #f0f3f6; border-radius: .5rem; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>Weapon config</h1>
+  <p><a href="weapons.csv">weapons.csv</a></p>
+  <pre id="config">Loading…</pre>
+  <script>
+    const config = document.querySelector('#config');
+    fetch('weapons.csv')
+      .then(response => {
+        if (!response.ok) throw new Error();
+        return response.text();
+      })
+      .then(csv => { config.textContent = csv; })
+      .catch(() => { config.textContent = 'Could not load weapons.csv.'; });
+  </script>
+</body>
+</html>
